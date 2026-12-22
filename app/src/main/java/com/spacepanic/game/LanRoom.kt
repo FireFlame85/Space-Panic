@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
-private const val ROOM_PORT = 39124
+const val ROOM_PORT = 39124
 
 /** Small host-authoritative TCP room. Each newline-delimited JSON packet is a complete message. */
 class HostRoom(
@@ -136,7 +136,7 @@ class LanClient(
                 connection.connect(java.net.InetSocketAddress(address.trim(), ROOM_PORT), 5_000)
                 connection.tcpNoDelay = true
                 writer = BufferedWriter(OutputStreamWriter(connection.getOutputStream(), Charsets.UTF_8))
-                send(JSONObject().put("type", "hello").put("name", name).toString())
+                send(JSONObject().put("type", "hello").put("name", name))
                 val reader = BufferedReader(InputStreamReader(connection.getInputStream(), Charsets.UTF_8))
                 while (!closed) {
                     val line = reader.readLine() ?: break
